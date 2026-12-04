@@ -556,7 +556,10 @@ function ProductView({ product, slug }) {
                 <li>
                   <strong>Easy Returns</strong>: You may return your order
                   within 30 days for a full refund or exchange. See our{" "}
-                  <Link className="pd-inline-action" to="/faqs">
+                  <Link
+                    className="pd-inline-action"
+                    to="/faqs#returns-refunds-cancellations-and-warranties"
+                  >
                     full returns policy
                   </Link>
                   .

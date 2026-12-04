@@ -317,10 +317,14 @@ function CollectionView({ collection, items, facets, groups, paging, filterState
       options: optionsFor(g, collection),
       counts: counts[g.key],
     }))
-  ).filter((g) => !hiddenFilters.includes(g.key));
+  )
+    .filter((g) => !hiddenFilters.includes(g.key))
+    .map((g) => ({ ...g, options: g.options.filter((o) => g.counts[o] > 0 || filters[g.key].includes(o)) }))
+    .filter((g) => g.options.length > 0);
 
   const active = countActive(filters, ranges);
-  const visible = paging ? products : products.slice(0, shown);
+  const count = Math.max(1, Math.round(shown / PER_PAGE)) * PER_PAGE;
+  const visible = paging ? products : products.slice(0, count);
   const totalVariations =
     serverSide
       ? paging.total
@@ -486,7 +490,7 @@ function CollectionView({ collection, items, facets, groups, paging, filterState
               <button
                 className="btn-outline"
                 disabled={paging?.loadingMore}
-                onClick={paging ? paging.onMore : () => setShown((n) => n + PER_PAGE)}
+                onClick={paging ? paging.onMore : () => setShown(count + PER_PAGE)}
               >
                 Load more
               </button>
