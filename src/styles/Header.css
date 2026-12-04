@@ -437,7 +437,7 @@
     background: var(--brand-green-dark);
     color: var(--brand-white);
     box-shadow: none;
-    transition: background-color 0.5s var(--hd-ease), color 0.5s var(--hd-ease);
+    transition: background-color 0.15s var(--hd-ease), color 0.15s var(--hd-ease);
   }
 
   /* the icons take the header colour as it fades (no transition of their own, or they would lag behind it) */
@@ -460,7 +460,7 @@
   .site-header .hd-top .logo .logo-dark,
   .site-header .hd-top .logo .logo-light {
     display: block;
-    transition: opacity 0.5s var(--hd-ease);
+    transition: opacity 0.15s var(--hd-ease);
   }
 
   .site-header .hd-top .logo .logo-light {
@@ -484,7 +484,7 @@
   .site-header .hd-top .icon-btn .badge {
     background: var(--brand-white);
     color: var(--brand-green);
-    transition: background-color 0.5s var(--hd-ease), color 0.5s var(--hd-ease);
+    transition: background-color 0.15s var(--hd-ease), color 0.15s var(--hd-ease);
   }
 
   .site-header.is-light .hd-top .icon-btn .badge {

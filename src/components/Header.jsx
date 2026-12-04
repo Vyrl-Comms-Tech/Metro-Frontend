@@ -137,17 +137,18 @@ export default function Header() {
       const el = headerRef.current
       if (!el) return
       const y = Math.min(el.getBoundingClientRect().bottom + 2, window.innerHeight - 1)
-      const under = document.elementFromPoint(window.innerWidth / 2, y)
+      const under = document.elementsFromPoint(window.innerWidth / 2, y).find((node) => !el.contains(node))
       setOnWhite(Boolean(under?.closest(WHITE_SECTIONS.join(','))))
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(check) }
     check()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
-    // pages load their content after the header is mounted (and the header stays across pages), so look again whenever the page changes
     const observer = new MutationObserver(schedule)
     observer.observe(document.body, { childList: true, subtree: true })
+    document.addEventListener('load', schedule, true)
     return () => {
+      document.removeEventListener('load', schedule, true)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       observer.disconnect()

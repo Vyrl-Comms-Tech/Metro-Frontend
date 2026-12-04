@@ -453,15 +453,15 @@
 } */
 
 .product .pd-add {
-  --fill: var(--brand-green);
-  background: var(--brand-white);
-  color: var(--brand-black);
+  --fill: var(--brand-black);
+  border-color: var(--brand-green);
+  background: var(--brand-green);
+  color: var(--brand-white);
 }
 
 @media (hover: hover) {
   .product .pd-add:hover {
-    border-color: var(--brand-green);
-    color: var(--brand-white);
+    border-color: var(--brand-black);
   }
 }
 
