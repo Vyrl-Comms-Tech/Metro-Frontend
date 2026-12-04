@@ -170,6 +170,20 @@
   color: var(--brand-green);
 }
 
+.mobile-menu .mobile-group .mobile-address span {
+  display: block;
+}
+
+.mobile-menu .mobile-group .mobile-address span + span {
+  margin-top: 6px;
+}
+
+.mobile-menu .mobile-group .mobile-address:hover,
+.mobile-menu .mobile-group a[href^="mailto:"]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .mobile-menu .mobile-group .mobile-hours {
   display: flex;
   justify-content: space-between;

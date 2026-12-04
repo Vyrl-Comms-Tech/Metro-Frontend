@@ -19,6 +19,7 @@ const toForm = (c = {}) => ({
   tag: c.tag ?? "",
   image: c.image ?? "",
   banner: c.banner ?? "",
+  mobileBanner: c.mobileBanner ?? "",
   showOnHome: c.showOnHome ?? true,
   active: c.active ?? true,
   order: c.order ?? "",
@@ -39,6 +40,7 @@ export default function CategoryModal({ category, nextOrder, onClose, onSaved })
       tag: form.tag.trim(),
       image: form.image,
       banner: form.banner,
+      mobileBanner: form.mobileBanner,
       showOnHome: form.showOnHome,
       active: form.active,
       order: form.order === "" ? nextOrder : Number(form.order),
@@ -112,7 +114,8 @@ export default function CategoryModal({ category, nextOrder, onClose, onSaved })
           <p>Use clear product photography. You can add images later.</p>
           <div className="ad-grid-2">
             <FileField label="Category card" optional value={form.image} onChange={(image) => setForm((f) => ({ ...f, image }))} />
-            <FileField label="Collection banner" optional value={form.banner} onChange={(banner) => setForm((f) => ({ ...f, banner }))} />
+            <FileField label="Collection desktop banner" optional hint="Wide image, 1600 × 533. It fills the top of the collection page." value={form.banner} onChange={(banner) => setForm((f) => ({ ...f, banner }))} />
+            <FileField label="Collection mobile banner" optional hint="Tall image, 800 × 1200, shown on phones. Upload both banners to replace a built-in one." value={form.mobileBanner} onChange={(mobileBanner) => setForm((f) => ({ ...f, mobileBanner }))} />
           </div>
         </section>
 

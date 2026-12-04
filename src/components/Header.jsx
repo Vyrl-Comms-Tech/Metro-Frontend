@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { columnLink } from './menuData'
+import { columnLink, contactLinks } from './menuData'
 import { useNav } from './useNav'
 import MobileMenu from './MobileMenu'
 import SearchBar from './SearchBar'
@@ -78,7 +78,19 @@ function MegaMenu({ item }) {
         </div>
         <div className="mm-col">
           <h4>Contact Us</h4>
-          <ul>{menu.contact.map((l) => <li key={l}><a href="#">{l}</a></li>)}</ul>
+          <ul>
+            {contactLinks(menu.contact).map((l) => (
+              <li key={l.label}>
+                {l.to
+                  ? <Link to={l.to}>{l.label}</Link>
+                  : (
+                    <a href={l.href} className={l.lines && 'mm-address'} {...(l.external && { target: '_blank', rel: 'noreferrer' })}>
+                      {l.lines ? l.lines.map((line) => <span key={line}>{line}</span>) : l.label}
+                    </a>
+                  )}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="mm-col">
           <h4>By Appointment Only</h4>

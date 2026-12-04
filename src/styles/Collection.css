@@ -841,3 +841,46 @@
 
    }
 }
+
+/* a stone page with no products */
+.collection .col-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 72px 24px 88px;
+  text-align: center;
+}
+
+.collection .col-none svg {
+  color: var(--brand-green);
+}
+
+.collection .col-none h2 {
+  margin: 20px 0 10px;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--brand-black);
+}
+
+.collection .col-none p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--brand-muted);
+}
+
+.collection .col-none a {
+  margin-top: 28px;
+  padding: 12px 28px;
+  border-radius: 3px;
+  background: var(--brand-green-dark);
+  color: var(--brand-white);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.collection .col-none a:hover {
+  background: var(--brand-black);
+}

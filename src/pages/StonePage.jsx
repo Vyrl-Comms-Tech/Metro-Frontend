@@ -1,4 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Gem } from 'lucide-react'
 import Banner from '../components/collection/Banner'
 import CheckGroup from '../components/collection/CheckGroup'
 import Chevron from '../components/collection/Chevron'
@@ -55,7 +57,9 @@ const ticksOf = ({ min, max }, decimals) => {
 export default function StonePage({ page }) {
   const { title } = STONE_PAGES[page]
   const { publicCategories, loaded } = useSite()
-  const mainCategory = publicCategories.find((category) => MAIN_CATEGORY[page].test(category.slug))?.slug
+  const category = publicCategories.find((c) => MAIN_CATEGORY[page].test(c.slug))
+  const mainCategory = category?.slug
+  const banner = <Banner title={title} slug={page} image={category?.banner} mobileImage={category?.mobileBanner} />
   const { data, loading } = useAsync(
     () =>
       mainCategory
@@ -115,15 +119,30 @@ export default function StonePage({ page }) {
   if (!loaded || loading) {
     return (
       <main className="collection">
-        <Banner title={title} slug={page} />
+        {banner}
         <CollectionSkeleton />
+      </main>
+    )
+  }
+
+  // nothing to list, so the filters and sorting are left out too
+  if (stones.length === 0) {
+    return (
+      <main className="collection">
+        {banner}
+        <div className="col-none">
+          <Gem size={40} strokeWidth={1.2} aria-hidden="true" />
+          <h2>No products available</h2>
+          <p>There are no products here at the moment. Please check back soon, or contact us about what you are looking for.</p>
+          <Link to="/contact-us">Contact Us</Link>
+        </div>
       </main>
     )
   }
 
   return (
     <main className="collection">
-      <Banner title={title} slug={page} />
+      {banner}
 
       <div className="col-layout col-drawer">
         <DrawerBackdrop open={showFilters} onClose={closeFilters} />

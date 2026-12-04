@@ -327,6 +327,25 @@
   color: var(--brand-black);
 }
 
+/* the whole address is one link, so hovering any line underlines all of it */
+.site-header .mega .mm-col .mm-address {
+  display: block;
+}
+
+.site-header .mega .mm-col .mm-address span {
+  display: block;
+}
+
+.site-header .mega .mm-col .mm-address span + span {
+  margin-top: 14px;
+}
+
+.site-header .mega .mm-col .mm-address:hover,
+.site-header .mega .mm-col a[href^="mailto:"]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .site-header .mega .mm-col .mm-hours {
   display: flex;
   justify-content: space-between;

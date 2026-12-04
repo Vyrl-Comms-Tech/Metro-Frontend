@@ -47,3 +47,20 @@ export const NAV = [
     },
   },
 ]
+
+// where each entry of the Contact Us column goes; the address lines are joined into one link to Google Maps
+export function contactLinks(lines) {
+  const isForm = (l) => l === 'Contact Us Form'
+  const isEmail = (l) => l.includes('@')
+  const isPhone = (l) => l.startsWith('+')
+  const address = lines.filter((l) => !isForm(l) && !isEmail(l) && !isPhone(l))
+  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(['Metro Jewellers', ...address].join(', '))}`
+
+  return lines.flatMap((label) => {
+    if (isForm(label)) return { label, to: '/contact-us' }
+    if (isEmail(label)) return { label, href: `mailto:${label}` }
+    if (isPhone(label)) return { label, href: `https://wa.me/${label.replace(/\D/g, '')}`, external: true }
+    if (label !== address[0]) return []
+    return { label: address.join(', '), lines: address, href: map, external: true }
+  })
+}

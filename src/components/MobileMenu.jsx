@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { columnLink } from './menuData'
+import { columnLink, contactLinks } from './menuData'
 import { useNav } from './useNav'
 import '../styles/MobileMenu.css'
 
@@ -23,7 +23,7 @@ function groupsOf(item) {
   }
   return [
     { title: 'Explore', links: menu.explore.map((label) => ({ label, href: '#' })) },
-    { title: 'Contact Us', links: menu.contact.map((label) => ({ label, href: '#' })) },
+    { title: 'Contact Us', links: contactLinks(menu.contact) },
     { title: 'By Appointment Only', hours: menu.hours },
   ]
 }
@@ -104,7 +104,13 @@ export default function MobileMenu({ open, onClose }) {
                           <ul>
                             {g.links?.map((l) => (
                               <li key={l.label}>
-                                {l.to ? <Link to={l.to}>{l.label}</Link> : <a href={l.href}>{l.label}</a>}
+                                {l.to
+                                  ? <Link to={l.to}>{l.label}</Link>
+                                  : (
+                                    <a href={l.href} className={l.lines && 'mobile-address'} {...(l.external && { target: '_blank', rel: 'noreferrer' })}>
+                                      {l.lines ? l.lines.map((line) => <span key={line}>{line}</span>) : l.label}
+                                    </a>
+                                  )}
                               </li>
                             ))}
                             {g.hours?.map(([day, time]) => (

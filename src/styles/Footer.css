@@ -182,6 +182,12 @@
   box-shadow: 0 4px 12px var(--brand-shadow);
 }
 
+/* the space around the icon is a whole number of pixels on both sides, so it sits exactly in the middle */
+.fab.fab-wa svg {
+  width: 32px;
+  height: 32px;
+}
+
 .fab.fab-top {
   right: 28px;
   bottom: 16px;
@@ -232,6 +238,11 @@
     height: 45px;
     left: 10px;
     bottom: 15px;
+  }
+
+  .fab.fab-wa svg {
+    width: 25px;
+    height: 25px;
   }
 
   .fab.fab-top {

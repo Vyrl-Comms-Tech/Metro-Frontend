@@ -243,7 +243,7 @@ function GenericCollectionPage({ slug }) {
   if (loading || (error && previewItems.length === 0)) {
     return (
       <main className="collection">
-        <Banner title={collection.title} image={collection.banner} slug={collection.slug} />
+        <Banner title={collection.title} image={collection.banner} mobileImage={collection.mobileBanner} slug={collection.slug} />
         {loading ? <CollectionSkeleton /> : <p className="col-status">{error.message}</p>}
       </main>
     );
@@ -328,7 +328,7 @@ function CollectionView({ collection, items, facets, groups, paging, filterState
 
   return (
     <main className="collection">
-      <Banner title={collection.title} image={collection.banner} slug={collection.slug} />
+      <Banner title={collection.title} image={collection.banner} mobileImage={collection.mobileBanner} slug={collection.slug} />
 
       <div className="col-layout col-drawer">
         <DrawerBackdrop open={showFilters} onClose={closeFilters} />
