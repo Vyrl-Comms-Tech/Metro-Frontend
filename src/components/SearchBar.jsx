@@ -26,6 +26,15 @@ export default function SearchBar({ onClose }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  // the page behind stops scrolling while the search is open, so its scrollbar does not show beside the panel
+  useEffect(() => {
+    const prev = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.documentElement.style.overflow = prev
+    }
+  }, [])
+
   const submit = (e) => {
     e.preventDefault()
     if (typed) open(typed)

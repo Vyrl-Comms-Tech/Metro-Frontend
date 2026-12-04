@@ -569,8 +569,7 @@
 }
 
 .collection .col-more button {
-  min-width: 200px;
-  padding: 14px 40px;
+  padding: 14px 30px;
   border: 1px solid var(--brand-green);
   border-radius: 0;
   background: transparent;
@@ -883,4 +882,38 @@
 
 .collection .col-none a:hover {
   background: var(--brand-black);
+}
+
+/* the banner while it loads */
+.collection .col-banner .col-banner-sk {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  line-height: 1;
+}
+
+.collection .col-banner .col-banner-sk .react-loading-skeleton {
+  display: block;
+  height: 100%;
+}
+
+.collection .col-banner.is-loading h1 {
+  visibility: hidden;
+}
+
+@media (max-width: 560px) {
+
+  /* a full width banner takes its height from the image, so the skeleton holds that space until it arrives */
+  .collection .col-banner-full.is-loading {
+    aspect-ratio: 3 / 1;
+  }
+
+  .collection .col-banner-full.is-loading.has-mobile {
+    aspect-ratio: 2 / 3;
+  }
+
+  .collection .col-banner-full.is-loading picture {
+    position: absolute;
+    opacity: 0;
+  }
 }

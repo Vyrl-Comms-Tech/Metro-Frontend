@@ -14,7 +14,8 @@ import { productPath } from '../utils/productPath'
 import '../styles/Collection.css'
 import '../styles/SearchPage.css'
 
-const PER_PAGE = 15
+// 16 per page where the grid is two across (phones and tablets), so the last row is never half empty; 15 for the three-across grid
+const PER_PAGE = window.matchMedia('(max-width: 1000px)').matches ? 16 : 15
 
 // the filter groups the server counts for a search; each one is a URL parameter holding the chosen values, comma separated
 const GROUPS = CHECK_GROUPS.filter((g) => g.key !== 'subCategory').map((g) => ({ ...g, param: g.key === 'type' ? 'diamondType' : g.key }))

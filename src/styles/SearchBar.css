@@ -13,6 +13,8 @@
   right: 0;
   padding: 36px 24px 28px;
   background: var(--brand-white);
+  /* the header turns its text white over green sections, which must not carry into this white panel */
+  color: var(--brand-black);
   border-top: 3px solid var(--brand-green);
   /* on a short window the panel scrolls instead of running off the screen */
   max-height: 100vh;
@@ -174,6 +176,19 @@
   max-height: max(220px, calc(100vh - 160px));
 }
 
+/* the search results still scroll, without showing a scrollbar */
+.site-header .search-panel,
+.site-header .search-panel .search-results,
+.site-header .hd-search .hd-search-drop .search-results {
+  scrollbar-width: none;
+}
+
+.site-header .search-panel::-webkit-scrollbar,
+.site-header .search-panel .search-results::-webkit-scrollbar,
+.site-header .hd-search .hd-search-drop .search-results::-webkit-scrollbar {
+  display: none;
+}
+
 /* wide screens have the field, so the icon is for small screens only */
 @media (min-width: 901px) {
   .site-header .hd-top .icon-btn.hd-search-btn {
@@ -221,8 +236,13 @@
 
   /* the box and the close button share one row */
   .site-header .search-panel {
-    top: -4px;
-    padding: 16px 12px 20px;
+    /* pinned to both edges of the screen, so no strip of the page shows under it */
+    top: 0;
+    bottom: 0;
+    height: auto;
+    max-height: none;
+    border-top: 0;
+    padding: 12px 12px 0;
   }
 
   .site-header .search-top .search-close {

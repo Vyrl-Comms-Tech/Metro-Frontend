@@ -234,7 +234,8 @@ function GenericCollectionPage({ slug }) {
   if (!loaded) {
     return (
       <main className="collection">
-        <p className="col-status">Loading…</p>
+        <Banner title="" slug={slug} />
+        <CollectionSkeleton />
       </main>
     );
   }
