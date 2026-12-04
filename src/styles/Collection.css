@@ -53,6 +53,22 @@
   mask-image: none;
 }
 
+/* Keep the necklaces heading centered and its pendant inside the desktop banner. */
+.collection .col-banner-full .col-banner-img[src^="/necklaces-banner.avif"] {
+  object-position: center 78%;
+}
+
+/* the earrings artwork is filled almost top to bottom: the banner grows on wide screens so they are not cut off */
+@media (min-width: 561px) {
+  .collection .col-banner-full:has(.col-banner-img[src="/earrings-banner.avif"]) {
+    height: max(400px, 25vw);
+  }
+
+  .collection .col-banner-full .col-banner-img[src="/earrings-banner.avif"] {
+    object-position: center 30%;
+  }
+}
+
 .collection .col-banner-full h1 {
   position: absolute;
   width: 1px;

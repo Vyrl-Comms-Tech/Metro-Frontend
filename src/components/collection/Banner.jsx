@@ -9,7 +9,7 @@ const SHOP_BANNERS = {
   jewellery: '/jewellery-banner.avif',
   rings: '/rings-banner.avif',
   earrings: '/earrings-banner.avif',
-  necklaces: '/necklaces-banner.avif',
+  necklaces: '/necklaces-banner.avif?v=2',
   diamonds: '/shop-diamonds.avif',
   'loose-diamond': '/shop-loose-diamond.avif',
   gemstone: '/gemstone-banner.avif',
@@ -21,7 +21,7 @@ const MOBILE_BANNERS = {
   jewellery: '/jeweller-mobile.avif',
   rings: '/rings-mobile.avif',
   earrings: '/earrings-mobile.avif',
-  necklaces: '/necklaces-mobile.avif',
+  necklaces: '/necklaces-mobile.avif?v=3',
   gemstone: '/gemstone-mobile.avif',
   gemstones: '/gemstone-mobile.avif',
 }
