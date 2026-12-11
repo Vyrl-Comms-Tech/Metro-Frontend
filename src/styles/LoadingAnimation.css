@@ -1,0 +1,240 @@
+
+.loading-page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #000;
+  background: #fff;
+}
+
+.loading-page--overlay {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  height: 100svh;
+}
+
+.loading-page--uncovered {
+  background: transparent;
+}
+
+.loading-page--uncovered .loading-page__logo-wrap,
+.loading-page--uncovered .loading-page__counter {
+  visibility: hidden;
+}
+
+.loading-page__green-sweep {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  background: var(--brand-green);
+  pointer-events: none;
+  transform: translateX(100%);
+  animation: loading-green-sweep 1.2s
+    cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.loading-page__logo-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.loading-page__logo {
+  display: block;
+  width: clamp(200px, 30vw, 400px);
+  height: auto;
+}
+
+.loading-page__outline path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loading-outline-draw 2s
+    ease-in-out 0.15s forwards;
+}
+
+.loading-page__outline {
+  animation: loading-outline-fade 0.5s ease 2.2s forwards;
+}
+
+.loading-page__filled-logo {
+  opacity: 0;
+  animation: loading-logo-fill 0.5s ease 2.2s forwards;
+}
+
+.loading-page__counter {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(60px, 7vw, 125px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  line-height: 0.75;
+  opacity: 0;
+  animation: loading-counter-enter 0.5s
+    cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.loading-page__mask {
+  width: 0.7em;
+  height: 0.78em;
+  margin: 0.14em 0;
+  overflow: hidden;
+  text-align: right;
+}
+
+.loading-page__mask + .loading-page__mask {
+  margin-left: -0.1em;
+}
+
+.loading-page__mask--hundred {
+  width: 0;
+  opacity: 0;
+  animation: loading-hundred-reveal 0.3s ease-out 2.8s forwards;
+}
+
+.loading-page__number {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.loading-page__number span {
+  display: block;
+  height: 0.78em;
+  flex: 0 0 0.78em;
+  line-height: 0.78;
+}
+
+.loading-page__number--unit {
+  animation: loading-digit-roll 2s
+    cubic-bezier(0.77, 0, 0.18, 1) 0.9s forwards;
+}
+
+.loading-page__number--decimal {
+  animation: loading-digit-roll 1.8s
+    cubic-bezier(0.77, 0, 0.18, 1) 1.1s forwards;
+}
+
+.loading-page__number--hundred {
+  animation: loading-hundred-roll 0.3s
+    cubic-bezier(0.77, 0, 0.18, 1) 2.8s forwards;
+}
+
+@keyframes loading-outline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes loading-logo-fill {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-outline-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes loading-counter-enter {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes loading-digit-roll {
+  to {
+    transform: translateY(-90.909%);
+  }
+}
+
+@keyframes loading-hundred-roll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes loading-hundred-reveal {
+  to {
+    width: 0.7em;
+    opacity: 1;
+  }
+}
+
+@keyframes loading-green-sweep {
+  0% {
+    transform: translateX(100%);
+  }
+  48%, 52% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 560px) {
+  .loading-page__counter {
+    font-size: 65px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-page__outline {
+    animation: none;
+    opacity: 0;
+  }
+
+  .loading-page__outline path {
+    animation: none;
+  }
+
+  .loading-page__filled-logo {
+    animation: none;
+    opacity: 1;
+  }
+
+  .loading-page__counter {
+    animation: none;
+    opacity: 1;
+  }
+
+  .loading-page__mask--hundred {
+    animation: none;
+    width: 0.7em;
+    opacity: 1;
+  }
+
+  .loading-page__number--unit,
+  .loading-page__number--decimal {
+    animation: none;
+    transform: translateY(-90.909%);
+  }
+
+  .loading-page__number--hundred {
+    animation: none;
+    transform: translateY(-50%);
+  }
+
+  .loading-page__green-sweep {
+    animation: none;
+  }
+}

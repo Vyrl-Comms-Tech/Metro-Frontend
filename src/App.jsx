@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -14,6 +14,7 @@ import ContactPage from './pages/ContactPage'
 import WishlistPage from './pages/WishlistPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
+import LoadingAnimationPage from './pages/LoadingAnimationPage'
 import AdminLayout from './admin/AdminLayout'
 import LoginPage from './admin/LoginPage'
 import ProtectedRoute from './admin/ProtectedRoute'
@@ -63,11 +64,21 @@ function ScrollToTop() {
 
 // public site: header + page + footer
 function SiteLayout() {
+  const [showLoader, setShowLoader] = useState(
+    () => window.sessionStorage.getItem('metro-preloader-shown') !== '1'
+  )
+  const finishLoading = useCallback(() => setShowLoader(false), [])
+
+  useEffect(() => {
+    if (showLoader) window.sessionStorage.setItem('metro-preloader-shown', '1')
+  }, [showLoader])
+
   return (
     <>
       <Header />
       <Outlet />
       <Footer />
+      {showLoader && <LoadingAnimationPage overlay onComplete={finishLoading} />}
     </>
   )
 }
@@ -80,6 +91,7 @@ function App() {
       <WishlistProvider>
         <ScrollToTop />
         <Routes>
+          <Route path="/loading-animation" element={<LoadingAnimationPage />} />
           <Route element={<SiteLayout />}>
             <Route path="/" element={<HomePage />} />
             {/* the stones have pages of their own, older links to their collection go there */}

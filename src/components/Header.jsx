@@ -137,7 +137,9 @@ export default function Header() {
       const el = headerRef.current
       if (!el) return
       const y = Math.min(el.getBoundingClientRect().bottom + 2, window.innerHeight - 1)
-      const under = document.elementsFromPoint(window.innerWidth / 2, y).find((node) => !el.contains(node))
+      const under = document.elementsFromPoint(window.innerWidth / 2, y).find((node) =>
+        !el.contains(node) && !node.closest('.loading-page, .loading-page__green-sweep')
+      )
       setOnWhite(Boolean(under?.closest(WHITE_SECTIONS.join(','))))
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(check) }
