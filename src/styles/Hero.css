@@ -46,10 +46,14 @@
 }
 
 .hero-slide::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-sand) 28%, transparent), transparent 56%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand-sand) 28%, transparent),
+    transparent 56%
+  );
   pointer-events: none;
 }
 
@@ -68,7 +72,7 @@
   width: 100%;
   max-width: 475px;
   margin: 0 0 32px;
-  font-size: clamp(30px, 2.6vw, 42px);
+  font-size: clamp(26px, 2.6vw, 42px);
   font-weight: 300;
   line-height: 1.2;
 }
@@ -88,8 +92,8 @@
 }
 
 @media (hover: hover) {
-  .hero .hero-copy .hero-btn:hover {  
-    color: var(--brand-white);  
+  .hero .hero-copy .hero-btn:hover {
+    color: var(--brand-white);
   }
 }
 
@@ -112,7 +116,11 @@
   }
 
   .hero-slide::after {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--brand-sand) 88%, transparent), color-mix(in srgb, var(--brand-sand) 20%, transparent));
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--brand-sand) 88%, transparent),
+      color-mix(in srgb, var(--brand-sand) 20%, transparent)
+    );
   }
 
   .hero-slide .hero-photo {
@@ -126,8 +134,9 @@
 
 @media (max-width: 560px) {
   .hero {
-    min-height: 420px;
-    max-height: 600px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1672 / 941;
   }
 
   .hero .hero-copy h1 {
@@ -135,6 +144,14 @@
     margin-bottom: 24px;
   }
 
+  .hero-slide .hero-photo {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-slide {
+    background: transparent;
+  }
 }
 
 /* the slide dots: phones and tablets only */
