@@ -14,24 +14,9 @@
   height: 100svh;
 }
 
-.loading-page--uncovered {
-  background: transparent;
-}
-
-.loading-page--uncovered .loading-page__logo-wrap,
-.loading-page--uncovered .loading-page__counter {
-  visibility: hidden;
-}
-
-.loading-page__green-sweep {
-  position: fixed;
-  z-index: 10000;
-  inset: 0;
-  background: var(--brand-white);
-  pointer-events: none;
-  transform: translateX(100%);
-  animation: loading-green-sweep 1.2s
-    cubic-bezier(0.76, 0, 0.24, 1) forwards;
+/* the green screen slides off to the left, the page is already in place behind it */
+.loading-page--leaving {
+  animation: loading-leave 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
 .loading-page__logo-wrap {
@@ -180,15 +165,8 @@
   }
 }
 
-@keyframes loading-green-sweep {
-  0% {
-    transform: translateX(100%);
-  }
-  /* Keep the loader covered until the overlay clears 800ms after the sweep starts. */
-  48%, 75% {
-    transform: translateX(0);
-  }
-  100% {
+@keyframes loading-leave {
+  to {
     transform: translateX(-100%);
   }
 }
@@ -234,9 +212,5 @@
   .loading-page__number--hundred {
     animation: none;
     transform: translateY(-50%);
-  }
-
-  .loading-page__green-sweep {
-    animation: none;
   }
 }
