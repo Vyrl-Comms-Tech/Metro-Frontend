@@ -52,7 +52,13 @@ export default function Banner({ title, image, mobileImage, slug }) {
     setReadyKey(key)
   }
 
-  const classes = ['col-banner', fullBleed && 'col-banner-full', loading && 'is-loading', loading && mobile && 'has-mobile']
+  const classes = [
+    'col-banner',
+    fullBleed && 'col-banner-full',
+    (slug === 'gemstone' || slug === 'gemstones') && 'col-banner-stones',
+    loading && 'is-loading',
+    loading && mobile && 'has-mobile',
+  ]
   return (
     <section className={classes.filter(Boolean).join(' ')} aria-busy={loading}>
       <h1>{title}</h1>

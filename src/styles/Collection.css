@@ -535,6 +535,15 @@
     padding: 0;
   }
 
+  .collection .col-banner-stones {
+    aspect-ratio: 1672 / 941;
+  }
+
+  .collection .col-banner-stones .col-banner-img {
+    height: 100%;
+    object-fit: cover;
+  }
+
   .collection .col-banner-full picture {
     display: block;
   }
@@ -926,6 +935,10 @@
 
   .collection .col-banner-full.is-loading.has-mobile {
     aspect-ratio: 2 / 3;
+  }
+
+  .collection .col-banner-stones.is-loading.has-mobile {
+    aspect-ratio: 1672 / 941;
   }
 
   .collection .col-banner-full.is-loading picture {
