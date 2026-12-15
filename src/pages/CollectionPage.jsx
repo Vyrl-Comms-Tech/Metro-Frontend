@@ -148,7 +148,6 @@ function SubCategoryPage({ slug, sub, category }) {
     };
   }, [sub.title, scope, facetParams]);
 
-  // the first page, again whenever a filter changes; coming back, every page that was loaded before in one request
   useEffect(() => {
     let live = true;
     const pages = Math.min(restorePages.current, Math.floor(500 / PER_PAGE)); // the server returns at most 500 per request
@@ -167,7 +166,6 @@ function SubCategoryPage({ slug, sub, category }) {
     };
   }, [fetchPage]);
 
-  // shows the skeleton while the filtered list loads
   const changeFilters = (next) => {
     setState((st) => ({ ...st, refreshing: true }));
     setSavedPages(1);

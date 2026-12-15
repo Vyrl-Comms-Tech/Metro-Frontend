@@ -41,9 +41,9 @@
   right: 0;
   width: 55%;
   height: 100%;
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%);
-  mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%);
+  /* object-fit: cover; */
+  /* -webkit-mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%); */
+  /* mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%); */
 }
 
 /* These artwork files include the title, so display the whole composition. */
@@ -51,22 +51,6 @@
   width: 100%;
   -webkit-mask-image: none;
   mask-image: none;
-}
-
-/* Keep the necklaces heading centered and its pendant inside the desktop banner. */
-.collection .col-banner-full .col-banner-img[src^="/necklaces-banner.avif"] {
-  object-position: center 78%;
-}
-
-/* the earrings artwork is filled almost top to bottom: the banner grows on wide screens so they are not cut off */
-@media (min-width: 561px) {
-  .collection .col-banner-full:has(.col-banner-img[src="/earrings-banner.avif"]) {
-    height: max(400px, 25vw);
-  }
-
-  .collection .col-banner-full .col-banner-img[src="/earrings-banner.avif"] {
-    object-position: center 30%;
-  }
 }
 
 .collection .col-banner-full h1 {
@@ -926,6 +910,10 @@
 
   .collection .col-banner-full.is-loading.has-mobile {
     aspect-ratio: 2 / 3;
+  }
+
+  .collection .col-banner-full.is-loading.has-landscape-mobile {
+    aspect-ratio: 428 / 240;
   }
 
   .collection .col-banner-full.is-loading picture {

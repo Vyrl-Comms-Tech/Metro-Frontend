@@ -5,7 +5,7 @@
   height: calc(100svh - 190px);
   max-height: 812px;
   overflow: hidden;
-  background: var(--brand-sand);
+  background: var(--brand-green);
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
@@ -18,6 +18,7 @@
 .hero-slide {
   position: absolute;
   inset: 0;
+  -webkit-user-drag: none;
   display: flex;
   align-items: center;
   background: var(--brand-sand);
@@ -29,10 +30,12 @@
 .hero-slide.is-active {
   pointer-events: auto;
   z-index: 1;
+  cursor: pointer;
 }
 
 .hero.is-dragging .hero-slide {
   transition: none;
+  cursor: grabbing;
 }
 
 .hero-slide .hero-photo {
@@ -45,56 +48,8 @@
   object-position: center;
 }
 
-.hero-slide::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-sand) 28%, transparent), transparent 56%);
-  pointer-events: none;
-}
-
-.hero .hero-copy {
-  position: relative;
-  max-width: 34%;
-  z-index: 1;
-  width: 100%;
-  max-width: 1600px;
-  margin-inline: auto;
-  padding-inline: var(--section-x);
-  color: var(--brand-black);
-}
-
-.hero .hero-copy h1 {
-  width: 100%;
-  max-width: 475px;
-  margin: 0 0 32px;
-  font-size: clamp(30px, 2.6vw, 42px);
-  font-weight: 300;
-  line-height: 1.2;
-}
-
-.hero .hero-copy .hero-btn {
-  display: inline-block;
-  padding: 14px 32px;
-  border-radius: 3px;
-  background: var(--brand-white);
-  color: var(--brand-black);
-  font-size: 14px;
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  text-transform: uppercase;
-  --fill: var(--brand-green);
-  transition: color 0.35s ease;
-}
-
-@media (hover: hover) {
-  .hero .hero-copy .hero-btn:hover {  
-    color: var(--brand-white);  
-  }
-}
-
 .hero:focus-visible,
-.hero .hero-btn:focus-visible {
+.hero-slide:focus-visible {
   outline: 2px solid var(--brand-green);
   outline-offset: 3px;
 }
@@ -107,75 +62,45 @@
 
 @media (max-width: 800px) {
   .hero {
-    min-height: 440px;
-    height: 65svh;
-  }
-
-  .hero-slide::after {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--brand-sand) 88%, transparent), color-mix(in srgb, var(--brand-sand) 20%, transparent));
-  }
-
-  .hero-slide .hero-photo {
-    object-position: 72% center;
-  }
-
-  .hero .hero-copy h1 {
-    max-width: 440px;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 428 / 240;
   }
 }
 
-@media (max-width: 560px) {
-  .hero {
-    min-height: 420px;
-    max-height: 600px;
-  }
-
-  .hero .hero-copy h1 {
-    max-width: 355px;
-    margin-bottom: 24px;
-  }
-
-}
-
-/* the slide dots: phones and tablets only */
 .hero .hero-dots {
-  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 
-@media (max-width: 800px) {
-  .hero .hero-dots {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 20px;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-  }
+.hero .hero-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--brand-green) 30%, transparent);
+  cursor: pointer;
+  transition:
+    width 0.25s,
+    background 0.25s;
+}
 
-  .hero .hero-dots button {
-    width: 8px;
-    height: 8px;
-    padding: 0;
-    border: 0;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--brand-green) 30%, transparent);
-    cursor: pointer;
-    transition:
-      width 0.25s,
-      background 0.25s;
-  }
+.hero .hero-dots button.on {
+  width: 24px;
+  background: var(--brand-green-dark);
+}
 
-  .hero .hero-dots button.on {
-    width: 24px;
-    background: var(--brand-green-dark);
-  }
-
-  .hero .hero-dots button:focus-visible {
-    outline: 2px solid var(--brand-green);
-    outline-offset: 3px;
-  }
+.hero .hero-dots button:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
