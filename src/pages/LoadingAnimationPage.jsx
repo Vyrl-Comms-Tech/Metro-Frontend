@@ -5,8 +5,7 @@ import { enhancedLogoPaths } from "../data/enhancedLogoPaths";
 const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
 export default function LoadingAnimationPage({ overlay = false, onComplete }) {
-  const [sweeping, setSweeping] = useState(false);
-  const [uncovered, setUncovered] = useState(false);
+  const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
     if (!overlay) return undefined;
@@ -14,21 +13,18 @@ export default function LoadingAnimationPage({ overlay = false, onComplete }) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sweepTimer = reducedMotion ? null : window.setTimeout(() => setSweeping(true), 3800);
-    const uncoverTimer = reducedMotion ? null : window.setTimeout(() => setUncovered(true), 4600);
-    const completeTimer = window.setTimeout(() => onComplete?.(), reducedMotion ? 0 : 5450);
+    const leaveTimer = reducedMotion ? null : window.setTimeout(() => setLeaving(true), 3800);
+    const completeTimer = window.setTimeout(() => onComplete?.(), reducedMotion ? 0 : 4700);
 
     return () => {
-      window.clearTimeout(sweepTimer);
-      window.clearTimeout(uncoverTimer);
+      window.clearTimeout(leaveTimer);
       window.clearTimeout(completeTimer);
       document.body.style.overflow = previousOverflow;
     };
   }, [overlay, onComplete]);
 
   return (
-    <>
-    <main className={`loading-page${overlay ? " loading-page--overlay" : ""}${uncovered ? " loading-page--uncovered" : ""}`}>
+    <main className={`loading-page${overlay ? " loading-page--overlay" : ""}${leaving ? " loading-page--leaving" : ""}`}>
       <div className="loading-page__logo-wrap">
         <svg
           className="loading-page__logo"
@@ -76,7 +72,5 @@ export default function LoadingAnimationPage({ overlay = false, onComplete }) {
         </div>
       </div>
     </main>
-    {overlay && sweeping && <div className="loading-page__green-sweep" aria-hidden="true" />}
-    </>
   );
 }

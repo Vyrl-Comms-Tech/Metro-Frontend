@@ -46,7 +46,13 @@ export default function Banner({ title, image, mobileImage, slug }) {
     setReadyKey(key)
   }
 
-  const classes = ['col-banner', fullBleed && 'col-banner-full', loading && 'is-loading', loading && mobile && 'has-mobile', loading && mobile?.startsWith('/zaid-banners/') && 'has-landscape-mobile']
+  const classes = [
+    'col-banner',
+    fullBleed && 'col-banner-full',
+    loading && 'is-loading',
+    loading && mobile && 'has-mobile',
+    loading && mobile?.startsWith('/zaid-banners/') && 'has-landscape-mobile',
+  ]
   return (
     <section className={classes.filter(Boolean).join(' ')} aria-busy={loading}>
       <h1>{title}</h1>

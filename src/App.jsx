@@ -76,7 +76,7 @@ function SiteLayout() {
   return (
     <>
       <Header />
-      <Outlet />
+      <Outlet context={{ loading: showLoader }} />
       <Footer />
       {showLoader && <LoadingAnimationPage overlay onComplete={finishLoading} />}
     </>

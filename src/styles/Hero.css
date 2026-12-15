@@ -19,9 +19,6 @@
   position: absolute;
   inset: 0;
   -webkit-user-drag: none;
-  display: flex;
-  align-items: center;
-  background: var(--brand-sand);
   transform: translateX(calc(var(--slide-position) + var(--drag-x)));
   pointer-events: none;
   transition: transform 0.5s ease;

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import '../styles/Hero.css'
 
 const SLIDE_INTERVAL_MS = 4000 // how long each slide stays before moving to the next
 
 export default function Hero() {
+  const loading = useOutletContext()?.loading // the preloader is still covering the page
   const [active, setActive] = useState(0)
   const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -32,7 +33,7 @@ export default function Hero() {
 
   useEffect(() => {
     const touch = window.matchMedia('(hover: none)').matches
-    if (dragging || (!touch && focused) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (loading || dragging || (!touch && focused) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return
       setActive((index) => {
@@ -42,7 +43,7 @@ export default function Hero() {
       })
     }, SLIDE_INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [active, dragging, focused, slides.length])
+  }, [active, dragging, focused, loading, slides.length])
 
   const go = (direction) => setActive((index) => Math.max(0, Math.min(slides.length - 1, index + direction)))
   const onPointerDown = (event) => {
