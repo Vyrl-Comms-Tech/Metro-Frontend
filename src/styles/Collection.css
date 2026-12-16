@@ -41,7 +41,7 @@
   right: 0;
   width: 55%;
   height: 100%;
-  /* object-fit: cover; */
+  object-fit: cover;
   /* -webkit-mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%); */
   /* mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%); */
 }
