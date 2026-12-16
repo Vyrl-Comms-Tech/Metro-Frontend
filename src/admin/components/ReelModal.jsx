@@ -15,7 +15,17 @@ export default function ReelModal({ reel, nextOrder, onClose, onSaved }) {
   });
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
+  const href = form.href.trim();
+  const m = /^https?:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/i.exec(href);
+  const embed = m ? `https://www.instagram.com/${m[2].toLowerCase() === "reels" ? "reel" : m[2].toLowerCase()}/${m[3]}/embed` : "";
+  const linkError = !href || m
+    ? ""
+    : /instagram\.com\/share\//i.test(href)
+      ? "This is an Instagram share link. Open it in your browser and paste the address that looks like instagram.com/reel/XXXXXXXXXXX instead."
+      : "This is not a valid Instagram reel link. It should look like https://www.instagram.com/reel/XXXXXXXXXXX/";
+
   const save = async () => {
+    if (linkError) throw new Error(linkError);
     const data = {
       name: form.name.trim(),
       href: form.href.trim(),
@@ -31,8 +41,17 @@ export default function ReelModal({ reel, nextOrder, onClose, onSaved }) {
   return (
     <Modal title={reel.id ? "Edit reel" : "Add reel"} onClose={onClose} onSave={save}>
       <Field label="Instagram reel link" optional hint="Paste the reel link to show the Instagram player. Instagram controls playback, so link-only reels may require a tap to play. Leave empty for a reel that only has a video.">
-        <input type="url" value={form.href} onChange={set("href")} required={!form.video} />
+        <input type="url" value={form.href} onChange={set("href")} required={!form.video} aria-invalid={Boolean(linkError)} />
       </Field>
+      {linkError && (
+        <p className="ad-error" role="alert">{linkError}</p>
+      )}
+      {embed && (
+        <div className="ad-reel-preview">
+          <span>Preview</span>
+          <iframe key={embed} src={embed} title="Instagram reel preview" loading="lazy" allow="encrypted-media" />
+        </div>
+      )}
       <Field label="Name (optional)">
         <input value={form.name} onChange={set("name")} />
       </Field>

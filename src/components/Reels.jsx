@@ -23,8 +23,8 @@ export default function Reels() {
   const reels = (data?.items ?? []).map((r) => ({
     ...r,
     tint: r.tint?.length >= 2 ? r.tint : DEFAULT_TINT,
-    canEmbed: Boolean(embedUrl(r.href)),
-    video: !embedUrl(r.href) && !r.poster ? r.video : '',
+    canEmbed: !r.video && Boolean(embedUrl(r.href)),
+    video: r.video || '',
     poster: r.poster,
   }))
 
@@ -36,9 +36,19 @@ function ReelCarousel({ reels }) {
   const N = reels.length
   const [active, setActive] = useState(0)
   const [muted, setMuted] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const videoRef = useRef(null)
   const startX = useRef(null)
-  
+
+  const togglePlay = () => {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) video.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    else { video.pause(); setPlaying(false) }
+  }
+
   const select = (index) => {
+    setPlaying(false)
     setMuted(true)
     setActive(index)
   }
@@ -87,7 +97,28 @@ function ReelCarousel({ reels }) {
               onClick={() => !isActive && select(i)}
             >
               {isActive && r.video && (
-                <video className="reel-video" src={r.video} poster={r.poster || undefined} autoPlay loop muted={muted} playsInline />
+                <video
+                  key={r.id}
+                  ref={videoRef}
+                  className="reel-video"
+                  src={r.poster ? r.video : `${r.video}#t=0.1`}
+                  poster={r.poster || undefined}
+                  // with a poster, load nothing until play so the poster is never swapped for a video frame
+                  preload={r.poster ? 'none' : 'metadata'}
+                  loop
+                  muted={muted}
+                  playsInline
+                  onClick={togglePlay}
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                />
+              )}
+
+              {/* nothing plays until the play button is pressed */}
+              {isActive && r.video && !playing && (
+                <button type="button" className="reel-play" aria-label="Play video" onClick={(e) => { e.stopPropagation(); togglePlay() }}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </button>
               )}
 
               {/* the side cards show a still first frame of their video as the preview */}
@@ -112,22 +143,17 @@ function ReelCarousel({ reels }) {
                 </div>
               )}
 
-              {!r.video && !showEmbed && (
+              {/* a link Instagram cannot play inside the page (e.g. a share link): the button opens it on Instagram */}
+              {!r.video && !showEmbed && (r.href && isActive ? (
+                <a className="reel-play" href={r.href} target="_blank" rel="noreferrer" aria-label={`Watch ${r.name || 'reel'} on Instagram`}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </a>
+              ) : (
                 <span className="reel-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                 </span>
-              )}
+              ))}
 
-              {!showEmbed && (r.name || r.video || !canEmbed) && (
-                <div className="reel-info">
-                  {r.name && <h3>{r.name}</h3>}
-                  {(r.href || r.video) && (
-                    <a href={r.href || r.video} target="_blank" rel="noreferrer" tabIndex={isActive ? 0 : -1}>
-                      {r.href ? 'Watch Reel' : 'View'}
-                    </a>
-                  )}
-                </div>
-              )}
             </article>
           )
         })}

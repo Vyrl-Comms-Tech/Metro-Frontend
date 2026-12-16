@@ -665,10 +665,37 @@
   color: var(--brand-danger);
 }
 
-.admin .ad-thumb img {
+.admin .ad-thumb img,
+.admin .ad-thumb video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.admin .ad-thumb .ad-thumb-ig {
+  color: var(--brand-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* live Instagram preview in the reel dialog */
+.admin .ad-reel-preview {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 17px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brand-text);
+}
+
+.admin .ad-reel-preview iframe {
+  width: 100%;
+  max-width: 328px;
+  height: 420px;
+  border: 1px solid var(--brand-line-soft);
+  border-radius: 8px;
+  background: var(--brand-surface);
 }
 
 .admin .ad-previews {

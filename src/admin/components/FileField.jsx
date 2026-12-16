@@ -1,11 +1,9 @@
 import { useState } from "react";
 import axiosClient from "../../utils/axiosClient";
 
-const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // matches the backend limit
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // matches the backend limits
+const MAX_VIDEO_SIZE = 10 * 1024 * 1024;
 
-// Uploads the chosen file straight away and reports its stored path via onChange.
-// `value` is the current path or URL; kind is "image" or "video".
-// `preview` (e.g. "3 / 1") turns an image field into a preview tile with that aspect ratio.
 export default function FileField({ label, hint, optional, value, onChange, kind = "image", preview, className = "" }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -15,6 +13,11 @@ export default function FileField({ label, hint, optional, value, onChange, kind
     if (!file) return;
     if (file.type.startsWith("image/") && file.size > MAX_IMAGE_SIZE) {
       setError(`${file.name} is larger than 2 MB`);
+      e.target.value = "";
+      return;
+    }
+    if (file.type.startsWith("video/") && file.size > MAX_VIDEO_SIZE) {
+      setError(`${file.name} is larger than 10 MB`);
       e.target.value = "";
       return;
     }
@@ -82,7 +85,7 @@ export default function FileField({ label, hint, optional, value, onChange, kind
         <span className="ad-upload-icon" aria-hidden="true">↑</span>
         <span className="ad-upload-copy">
           <strong>{busy ? 'Uploading…' : value ? `Replace ${kind}` : `Choose ${kind}`}</strong>
-          <small>{kind === 'image' ? 'JPG, PNG or WebP, max 2 MB' : 'Video file'}</small>
+          <small>{kind === 'image' ? 'JPG, PNG or WebP, max 2 MB' : 'MP4 or WebM, max 10 MB'}</small>
         </span>
       </label>
       {hint && <small>{hint}</small>}

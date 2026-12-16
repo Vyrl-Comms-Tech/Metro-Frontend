@@ -20,7 +20,7 @@ export default function GalleryGrid({ limit = 12 }) {
 
       <div className="gg-grid" aria-busy={loading} role={loading ? 'status' : undefined} aria-label={loading ? 'Loading custom jewellery' : undefined}>
         {loading ? (
-          Array.from({ length: limit }, (_, index) => (
+          Array.from({ length: Math.min(limit, 12) },(_, index) => (
             <div className="gg-tile gg-tile-skeleton" key={index} aria-hidden="true" />
           ))
         ) : tiles.map((t) => (
