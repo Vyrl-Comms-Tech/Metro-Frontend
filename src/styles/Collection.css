@@ -45,9 +45,30 @@
   /* -webkit-mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%); */
   /* mask-image: linear-gradient(to right, transparent, var(--brand-black) 45%); */
 }
+.collection .col-banner-full {
+  height: auto;
+  padding: 0;
+}
 
-/* These artwork files include the title, so display the whole composition. */
+.collection .col-banner-full picture {
+  display: block;
+  width: 100%;
+}
+
+.collection .col-banner-full.is-loading {
+  aspect-ratio: 1905 / 400;
+}
+
+.collection .col-banner-full.is-loading picture {
+  position: absolute;
+  opacity: 0;
+}
+
 .collection .col-banner-full .col-banner-img {
+  position: static;
+  display: block;
+  height: auto;
+  object-fit: contain;
   width: 100%;
   -webkit-mask-image: none;
   mask-image: none;
