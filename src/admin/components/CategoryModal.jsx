@@ -104,11 +104,11 @@ export default function CategoryModal({ category, nextOrder, onClose, onSaved })
 
         <section className="ad-form-group">
           <h3>Images</h3>
-          <p>Use clear product photography. You can add images later.</p>
+          <p>Use clear product photography. You can add images later. Upload both banners to replace a built-in one.</p>
           <div className="ad-grid-2">
-            <FileField label="Category card" optional value={form.image} onChange={(image) => setForm((f) => ({ ...f, image }))} />
-            <FileField label="Collection desktop banner" optional hint="Wide image, 1600 × 533. It fills the top of the collection page." value={form.banner} onChange={(banner) => setForm((f) => ({ ...f, banner }))} />
-            <FileField label="Collection mobile banner" optional hint="Tall image, 800 × 1200, shown on phones. Upload both banners to replace a built-in one." value={form.mobileBanner} onChange={(mobileBanner) => setForm((f) => ({ ...f, mobileBanner }))} />
+            <FileField label="Desktop banner" optional preview="3 / 1" className="is-wide" hint="Wide image, 1600 × 533. Fills the top of the collection page." value={form.banner} onChange={(banner) => setForm((f) => ({ ...f, banner }))} />
+            <FileField label="Category card" optional preview="4 / 3" hint="Shown on the home page." value={form.image} onChange={(image) => setForm((f) => ({ ...f, image }))} />
+            <FileField label="Mobile banner" optional preview="4 / 3" hint="Tall image, 800 × 1200, shown on phones." value={form.mobileBanner} onChange={(mobileBanner) => setForm((f) => ({ ...f, mobileBanner }))} />
           </div>
         </section>
 

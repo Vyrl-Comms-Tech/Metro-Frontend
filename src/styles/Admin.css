@@ -1533,6 +1533,115 @@
   overscroll-behavior: contain;
 }
 
+.admin .ad-modal-box .ad-field small.ad-error-text {
+  color: var(--brand-danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* image upload tile with live preview */
+.admin .ad-grid-2 > .ad-field.is-wide {
+  grid-column: 1 / -1;
+}
+
+.admin .ad-preview {
+  position: relative;
+  width: 100%;
+  max-height: 190px;
+  overflow: hidden;
+  border: 1px dashed var(--brand-card-2);
+  border-radius: 8px;
+  background: var(--brand-surface);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.admin .ad-preview.has-image {
+  border-style: solid;
+  border-color: var(--brand-line-soft);
+}
+
+.admin .ad-preview.is-busy {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.admin .ad-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin .ad-preview-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.admin .ad-preview-empty:hover {
+  background: var(--brand-green-tint);
+}
+
+.admin .ad-preview-empty .ad-upload-icon {
+  margin-bottom: 4px;
+}
+
+.admin .ad-preview-empty strong {
+  color: var(--brand-green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin .ad-preview input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin .ad-preview-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.admin .ad-preview-btn {
+  position: relative;
+  padding: 6px 11px;
+  border: 1px solid var(--brand-line-soft);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--brand-white) 94%, transparent);
+  color: var(--brand-black);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.admin .ad-preview-btn:hover {
+  background: var(--brand-white);
+}
+
+.admin .ad-preview-btn.is-danger {
+  color: var(--brand-danger);
+}
+
+.admin .ad-preview-btn input[type="file"] {
+  /* only the button itself is clickable, not the whole image */
+  inset: 0;
+}
+
 /* compact confirmation dialog */
 .admin .ad-modal .ad-modal-box.is-confirm {
   width: min(440px, 100%);
