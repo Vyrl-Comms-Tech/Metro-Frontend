@@ -5,7 +5,7 @@ import { useSite } from "../../context/siteContext";
 import "../../styles/Collection.css";
 
 const SHOP_BANNERS = {
-  jewellery: '/zaid-banners/Jewellery-desktop-banner.png',
+  jewellery: '/zaid-banners/jewellery-desktop-banner.png',
   rings: '/zaid-banners/rings.png',
   earrings: '/zaid-banners/earringss.png',
   necklaces: '/zaid-banners/necklacess.png',
@@ -17,7 +17,7 @@ const SHOP_BANNERS = {
 
 const FULL_BLEED_BANNERS = new Set(['jewellery', 'rings', 'earrings', 'necklaces', 'gemstone', 'gemstones'])
 const MOBILE_BANNERS = {
-  jewellery: '/zaid-banners/jewellery-mobile-banner.png',
+  jewellery: '/zaid-banners/Jewellery-mobile-banner.png',
   rings: '/zaid-banners/ring-mobile.png',
   earrings: '/zaid-banners/earringss-mobile.png',
   necklaces: '/zaid-banners/necklacess-mobile.png',

@@ -17,7 +17,7 @@ export default function Hero() {
   const slides = [
     {
       image: '/zaid-banners/hero-banner-desktop.png',
-      mobileImage: '/zaid-banners/mobile-hero-banner.png',
+      mobileImage: '/zaid-banners/hero-banner-mobile.png',
       to: '/collections/jewellery',
       label: 'Explore wedding rings',
       className: 'hero-slide-rings',
