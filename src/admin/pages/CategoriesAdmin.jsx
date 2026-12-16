@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSite } from "../../context/siteContext";
 import PageHeader from "../components/PageHeader";
 import CategoryModal from "../components/CategoryModal";
+import ConfirmModal from "../components/ConfirmModal";
 import TableActions from "../components/TableActions";
 import "../../styles/CategoriesAdmin.css";
 import axiosClient from "../../utils/axiosClient";
@@ -9,6 +10,7 @@ import axiosClient from "../../utils/axiosClient";
 export default function CategoriesAdmin() {
   const { categories, reload } = useSite();
   const [editing, setEditing] = useState(null); 
+  const [deleting, setDeleting] = useState(null);
   const [actionError, setActionError] = useState("");
 
   const nextOrder = categories.length ? Math.max(...categories.map((c) => c.order ?? 0)) + 1 : 0;
@@ -23,15 +25,9 @@ export default function CategoriesAdmin() {
     }
   };
 
-  const remove = async (c) => {
-    if (!window.confirm(`Remove "${c.title}"? Its products stay in the database but will not be shown.`)) return;
-    setActionError("");
-    try {
-      await axiosClient.delete(`/categories/delete/${c.id}`);
-      reload();
-    } catch (err) {
-      setActionError(err.message);
-    }
+  const remove = async () => {
+    await axiosClient.delete(`/categories/delete/${deleting.id}`);
+    reload();
   };
 
   return (
@@ -81,12 +77,23 @@ export default function CategoriesAdmin() {
                   <button type="button" role="switch" aria-checked={category.active !== false} aria-label={`${category.title} is ${category.active === false ? 'inactive' : 'active'}`} className="ad-switch" onClick={() => toggleActive(category)} />
                   <span>{category.active === false ? 'Inactive' : 'Active'}</span>
                 </div>
-                <TableActions name={category.title} onEdit={() => setEditing(category)} onRemove={() => remove(category)} />
+                <TableActions name={category.title} onEdit={() => setEditing(category)} onRemove={() => setDeleting(category)} />
               </li>
             ))}
           </ul>
         )}
       </section>
+
+      {deleting && (
+        <ConfirmModal
+          title="Remove category"
+          message={`Remove "${deleting.title}"? Its products stay in the database but will not be shown.`}
+          confirmLabel="Remove"
+          busyLabel="Removing…"
+          onConfirm={remove}
+          onClose={() => setDeleting(null)}
+        />
+      )}
 
       {editing && (
         <CategoryModal

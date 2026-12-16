@@ -24,10 +24,8 @@ import { DrawerBackdrop, DrawerFoot, DrawerHead, FilterButton } from "../compone
 import { onDrawerScreen, useDrawerLock } from "../utils/useDrawerLock";
 import { useSite } from "../context/siteContext";
 import { useWishlist } from "../context/wishlistContext";
-import { previewProductsFor } from "../data/previewProducts";
 import "../styles/Collection.css";
 import axiosClient from "../utils/axiosClient";
-import { useAsync } from "../utils/useAsync";
 
 // 16 per page where the grid is two across (phones and tablets), so the last row is never half empty; 15 for the three-across grid
 const PER_PAGE = window.matchMedia("(max-width: 1000px)").matches ? 16 : 15;
@@ -47,16 +45,15 @@ const HIDDEN_FILTERS = {
 // the wedding rings are a category of Rings of their own, listed one card per ring (not per metal): View All Rings leaves them out
 const WEDDING = "Wedding Rings";
 const WEDDING_GROUPS = ["gender", "category", "ringCovering", "style", "metal"];
+const SUB_GROUPS = CHECK_KEYS.filter((key) => key !== "subCategory");
 
 const FACET_KEY = { type: "diamondType" };
 const facetOf = (group, facets) => facets?.[FACET_KEY[group.key] ?? group.key] ?? [];
 
-
-// the active filters as getAll params: checkboxes join with commas, sliders only send the end the user moved
-const filterParams = (filters, sort, ranges) => {
+const filterParams = (filters, sort, ranges, skip) => {
   const params = sort ? { sort } : {};
   for (const key of CHECK_KEYS) {
-    if (key !== "subCategory" && filters[key].length) params[FACET_KEY[key] ?? key] = filters[key].join(",");
+    if (key !== skip && filters[key].length) params[FACET_KEY[key] ?? key] = filters[key].join(",");
   }
   for (const key of RANGE_KEYS) {
     const [lo, hi] = filters[key];
@@ -66,24 +63,27 @@ const filterParams = (filters, sort, ranges) => {
   return params;
 };
 
-function SubCategoryPage({ slug, sub, category }) {
+function ServerCollectionPage({ slug, main, sub, category }) {
   const wedding = category === WEDDING;
-  const collection = { title: wedding ? WEDDING : sub.title, slug, subCategories: [] };
+  const collection = main ?? { title: wedding ? WEDDING : sub.title, slug, subCategories: [] };
+  const perVariation = Boolean(sub) && !wedding;
+  const own = sub ? "subCategory" : null; // the checkbox group that is the page itself, not a filter
   const [facets, setFacets] = useState(null);
+  const [stats, setStats] = useState(null);
   const ranges = useMemo(() => rangesFor(wedding ? "wedding-rings" : slug), [slug, wedding]);
-  // which products the page is about: the wedding rings (Plain / Diamond), or the rest of Rings
-  const scope = useMemo(
-    () => (wedding ? { onlyCategory: "Plain,Diamond", perProduct: true } : slug === "rings" ? { notCategory: "Plain,Diamond" } : {}),
-    [slug, wedding],
-  );
-  // the filters and the sort live in the URL (?metal=18k White Gold&widthMin=2&sort=az), so a filtered page can be shared and survives a reload
+  const base = useMemo(() => (sub ? { mainCategory: "jewellery", subCategory: sub.title } : { mainCategory: slug }), [sub, slug]);
+  const scope = useMemo(() => {
+    if (wedding) return { onlyCategory: "Plain,Diamond", perProduct: true };
+    if (!sub) return { perProduct: true };
+    return slug === "rings" ? { notCategory: "Plain,Diamond" } : {};
+  }, [sub, slug, wedding]);
   const [urlParams, setUrlParams] = useSearchParams();
   const pathCategory = category && !wedding ? category : null; // the page's own category is the default choice, until the visitor changes it
   const filters = useMemo(() => {
     const f = emptyFilters(ranges);
     for (const key of CHECK_KEYS) {
       const name = FACET_KEY[key] ?? key;
-      if (key !== "subCategory" && urlParams.has(name)) f[key] = urlParams.get(name).split(",").filter(Boolean);
+      if (key !== own && urlParams.has(name)) f[key] = urlParams.get(name).split(",").filter(Boolean);
     }
     if (pathCategory && !urlParams.has("category")) f.category = [pathCategory];
     for (const key of RANGE_KEYS) {
@@ -92,14 +92,14 @@ function SubCategoryPage({ slug, sub, category }) {
       f[key] = [Number.isNaN(lo) ? ranges[key].min : lo, Number.isNaN(hi) ? ranges[key].max : hi];
     }
     return f;
-  }, [urlParams, ranges, pathCategory]);
+  }, [urlParams, ranges, pathCategory, own]);
   const sort = urlParams.get("sort") ?? "";
   const setFilters = (next) => {
     const value = typeof next === "function" ? next(filters) : next;
     setUrlParams((prev) => {
       const out = new URLSearchParams(prev);
       for (const key of CHECK_KEYS) {
-        if (key === "subCategory") continue;
+        if (key === own) continue;
         const name = FACET_KEY[key] ?? key;
         if (value[key].length) out.set(name, value[key].join(","));
         else if (key === "category" && pathCategory) out.set(name, ""); // "none chosen" must not fall back to the page's category
@@ -125,28 +125,31 @@ function SubCategoryPage({ slug, sub, category }) {
   const [items, setItems] = useState([]);
   const [meta, setMeta] = useState({ page: 0, hasNext: false, total: 0 });
   const [state, setState] = useState({ loading: true, refreshing: false, loadingMore: false, error: null });
-  const params = useMemo(() => filterParams(filters, sort, ranges), [filters, sort, ranges]);
+  const params = useMemo(() => filterParams(filters, sort, ranges, own), [filters, sort, ranges, own]);
 
   const fetchPage = useCallback(
     (page, limit = PER_PAGE) =>
       axiosClient.get("/products/getAll", {
-        params: { limit, mainCategory: "jewellery", subCategory: sub.title, withVariation: !wedding, cardDetails: true, page, ...scope, ...params },
+        params: { limit, withVariation: perVariation, cardDetails: true, page, ...base, ...scope, ...params },
       }),
-    [sub.title, scope, params, wedding],
+    [base, scope, params, perVariation],
   );
 
-  // the filter options with their counts, loaded again whenever a filter changes so they match the chosen filters
-  const facetParams = useMemo(() => filterParams(filters, "", ranges), [filters, ranges]);
+  const facetParams = useMemo(() => filterParams(filters, "", ranges, own), [filters, ranges, own]);
   useEffect(() => {
     let live = true;
-    axiosClient
-      .get("/products/filters", { params: { mainCategory: "jewellery", subCategory: sub.title, ...scope, ...facetParams } })
-      .then((res) => live && setFacets(res))
+    const query = { params: { ...base, ...scope, ...facetParams } };
+    Promise.all([axiosClient.get("/products/filters", query), axiosClient.get("/products/stats", query)])
+      .then(([filterOptions, totals]) => {
+        if (!live) return;
+        setFacets(filterOptions);
+        setStats(totals);
+      })
       .catch(() => live && setFacets((prev) => prev ?? {}));
     return () => {
       live = false;
     };
-  }, [sub.title, scope, facetParams]);
+  }, [base, scope, facetParams]);
 
   useEffect(() => {
     let live = true;
@@ -193,21 +196,23 @@ function SubCategoryPage({ slug, sub, category }) {
   if (state.loading || !facets || (state.error && items.length === 0)) {
     return (
       <main className="collection">
-        <Banner title={collection.title} slug={collection.slug} />
+        <Banner title={collection.title} image={collection.banner} mobileImage={collection.mobileBanner} slug={collection.slug} />
         {state.error ? <p className="col-status">{state.error.message}</p> : <CollectionSkeleton />}
       </main>
     );
   }
+
+  const total = perVariation ? meta.total : (stats?.totalProducts ?? meta.total);
   return (
     <CollectionView
       collection={collection}
       ranges={ranges}
       items={items}
       facets={facets}
-      groups={wedding ? WEDDING_GROUPS : undefined}
+      groups={wedding ? WEDDING_GROUPS : sub ? SUB_GROUPS : undefined}
       filterState={[filters, changeFilters]}
       sortState={[sort, changeSort]}
-      paging={{ total: meta.total, hasNext: meta.hasNext, loadingMore: state.loadingMore, refreshing: state.refreshing, onMore: loadMore }}
+      paging={{ total, hasNext: meta.hasNext, loadingMore: state.loadingMore, refreshing: state.refreshing, onMore: loadMore }}
     />
   );
 }
@@ -216,18 +221,13 @@ export default function CollectionPage() {
   const { slug, option } = useParams();
   const category = option ? categoryFromSlug(slug, option) : null;
   const sub = SUBCATEGORY_PAGES[slug];
-  if (sub) return <SubCategoryPage key={`${slug}/${category}`} slug={slug} sub={sub} category={category} />;
-  return <GenericCollectionPage slug={slug} />;
+  if (sub) return <ServerCollectionPage key={`${slug}/${category}`} slug={slug} sub={sub} category={category} />;
+  return <MainCollectionPage slug={slug} />;
 }
 
-function GenericCollectionPage({ slug }) {
+function MainCollectionPage({ slug }) {
   const { publicCategories, loaded } = useSite();
-  const collection = publicCategories.find((c) => c.slug === slug);
-  const previewItems = previewProductsFor(slug);
-  const { data, error, loading } = useAsync(
-    () => axiosClient.get('/products/getAll', { params: { mainCategory: slug, limit: 500 } }),
-    [slug],
-  );
+  const main = publicCategories.find((c) => c.slug === slug);
 
   if (!loaded) {
     return (
@@ -237,19 +237,8 @@ function GenericCollectionPage({ slug }) {
       </main>
     );
   }
-  if (!collection) return <Navigate to="/" replace />;
-
-  if (loading || (error && previewItems.length === 0)) {
-    return (
-      <main className="collection">
-        <Banner title={collection.title} image={collection.banner} mobileImage={collection.mobileBanner} slug={collection.slug} />
-        {loading ? <CollectionSkeleton /> : <p className="col-status">{error.message}</p>}
-      </main>
-    );
-  }
-
-  const items = data?.items?.length ? data.items : previewItems;
-  return <CollectionView key={slug} collection={collection} items={items} />;
+  if (!main) return <Navigate to="/" replace />;
+  return <ServerCollectionPage key={slug} slug={slug} main={main} />;
 }
 
 // a collection's subcategory titles (null), or every third-level option of its subcategories ("all")
@@ -326,7 +315,7 @@ function CollectionView({ collection, items, facets, groups, paging, filterState
   const totalVariations =
     serverSide
       ? paging.total
-      : products.reduce((sum, p) => sum + (p.variants?.length || 1), 0);
+      : products.length; // one card per product here, same unit as the filter counts
   const hasMore = paging ? paging.hasNext : visible.length < products.length;
 
   return (
@@ -419,19 +408,13 @@ function CollectionView({ collection, items, facets, groups, paging, filterState
             </div>
           </div>
 
-          {items[0]?.preview && (
-            <p className="col-preview-note">Sample products shown while this collection is being prepared.</p>
-          )}
-
           {paging?.refreshing ? (
             <div className="col-grid">
               <ProductSkeleton count={6} />
             </div>
           ) : products.length === 0 ? (
             <p className="col-empty">
-              {items.length === 0
-                ? "No products have been added to this collection yet."
-                : "No products match these filters."}
+              No products found
             </p>
           ) : (
             <div className="col-grid">

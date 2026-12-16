@@ -14,7 +14,6 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import Breadcrumb from "../../components/Breadcrumb";
 import ProductArt from "../../components/collection/ProductArt";
-import { previewProductById } from "../../data/previewProducts";
 import { METALS, TYPES } from "../../data/collections";
 import { formatPrice, productEnquiry, whatsappLink } from "../../utils/whatsapp";
 import { useSite } from "../../context/siteContext";
@@ -101,9 +100,7 @@ export default function ProductPage() {
     loading,
   } = useAsync(
     () =>
-      slug
-        ? axiosClient.get(`/products/slug/${slug}`)
-        : Promise.resolve(previewProductById(id) || axiosClient.get(`/products/get/${id}`)),
+      axiosClient.get(slug ? `/products/slug/${slug}` : `/products/get/${id}`),
     [id, slug],
   );
 
@@ -419,37 +416,29 @@ function ProductView({ product, slug }) {
 
           {isRing && <RingOptions ring={ring} onChange={(patch) => setRing((current) => ({ ...current, ...patch }))} />}
 
-          {!product.preview && (
-            <div className="pd-actions">
-              {/* <a
-                className="pd-discount"
-                href={discountLink}
-                target="_blank"
-                rel="noreferrer"
-              >
-                CHECK FOR DISCOUNT
-              </a> */}
-              {formatPrice(price) && (
-                <p className="pd-price-note">
-                  Note: the price may vary with the current gold rate and the final design.
-                </p>
-              )}
-              <a
-                className="pd-add"
-                href={enquiry}
-                target="_blank"
-                rel="noreferrer"
-              >
-                CHECKOUT{formatPrice(price) && ` (${formatPrice(price)})`}
-              </a>
-            </div>
-          )}
-          {product.preview && (
-            <p className="pd-preview-note">
-              This is a sample product. Real product details will appear here
-              when the collection is added.
-            </p>
-          )}
+          <div className="pd-actions">
+            {/* <a
+              className="pd-discount"
+              href={discountLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              CHECK FOR DISCOUNT
+            </a> */}
+            {formatPrice(price) && (
+              <p className="pd-price-note">
+                Note: the price may vary with the current gold rate and the final design.
+              </p>
+            )}
+            <a
+              className="pd-add"
+              href={enquiry}
+              target="_blank"
+              rel="noreferrer"
+            >
+              CHECKOUT{formatPrice(price) && ` (${formatPrice(price)})`}
+            </a>
+          </div>
 
           <div className="pd-details">
             <DetailRow title="PRODUCT DETAILS" icon={ScrollText} {...rowProps("details")}>
@@ -569,7 +558,7 @@ function ProductView({ product, slug }) {
           </div>
         </section>
       </div>
-      {!product.preview && product.mainCategory && product.subCategory && (
+      {product.mainCategory && product.subCategory && (
         <RelatedProducts
           mainCategory={product.mainCategory}
           subCategory={product.subCategory}

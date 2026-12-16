@@ -16,7 +16,6 @@ const toForm = (c = {}) => ({
   title: c.title ?? "",
   subCategories: (c.subCategories ?? []).map(toRow),
   description: c.description ?? "",
-  tag: c.tag ?? "",
   image: c.image ?? "",
   banner: c.banner ?? "",
   mobileBanner: c.mobileBanner ?? "",
@@ -37,7 +36,6 @@ export default function CategoryModal({ category, nextOrder, onClose, onSaved })
       title: form.title.trim(),
       subCategories: form.subCategories.map(fromRow).filter((s) => s.title),
       description: form.description.trim(),
-      tag: form.tag.trim(),
       image: form.image,
       banner: form.banner,
       mobileBanner: form.mobileBanner,
@@ -99,14 +97,9 @@ export default function CategoryModal({ category, nextOrder, onClose, onSaved })
             </button>
             <small>The categories are the choices shown under a subcategory when adding a product. Leave them empty if it has none.</small>
           </div>
-          <div className="ad-grid-2">
-            <Field label="Card badge" optional hint="Such as New In.">
-              <input value={form.tag} onChange={set("tag")} placeholder="Optional" />
-            </Field>
-            <Field label="Display order" optional hint="Lower numbers appear first. Left blank, it goes last.">
-              <input type="number" min="0" value={form.order} onChange={set("order")} placeholder={`${nextOrder}`} />
-            </Field>
-          </div>
+          <Field label="Display order" optional hint="Lower numbers appear first. Left blank, it goes last.">
+            <input type="number" min="0" value={form.order} onChange={set("order")} placeholder={`${nextOrder}`} />
+          </Field>
         </section>
 
         <section className="ad-form-group">

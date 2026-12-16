@@ -12,8 +12,8 @@ export default function ConfirmModal({
   onClose,
 }) {
   return (
-    <Modal title={title} onClose={onClose} onSave={onConfirm} saveLabel={confirmLabel} savingLabel={busyLabel} danger>
-      <p style={{ margin: 0 }}>{message}</p>
+    <Modal title={title} onClose={onClose} onSave={onConfirm} saveLabel={confirmLabel} savingLabel={busyLabel} danger className="is-confirm">
+      <p className="ad-confirm-text">{message}</p>
     </Modal>
   );
 }

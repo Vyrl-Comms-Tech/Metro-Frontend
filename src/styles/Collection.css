@@ -353,13 +353,6 @@
   color: var(--brand-text);
 }
 
-.collection .col-preview-note {
-  margin: 0 0 22px;
-  color: var(--brand-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
 .collection .col-toolbar .col-sort {
   position: relative;
 }

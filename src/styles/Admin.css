@@ -490,11 +490,11 @@
 .admin select,
 .admin textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px 5px;
   border: 1px solid var(--brand-line);
   border-radius: 3px;
   background: var(--brand-white);
-  font-size: 14px;
+  font-size: 12px;
   color: var(--brand-black);
   outline: 0;
 }
@@ -1531,6 +1531,37 @@
 
 .admin .ad-modal-box .ad-modal-body {
   overscroll-behavior: contain;
+}
+
+/* compact confirmation dialog */
+.admin .ad-modal .ad-modal-box.is-confirm {
+  width: min(440px, 100%);
+}
+
+.admin .ad-modal-box.is-confirm .ad-modal-body {
+  padding: 22px 26px 26px;
+}
+
+.admin .ad-modal-box.is-confirm .ad-confirm-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--brand-black) 75%, transparent);
+}
+
+.admin .ad-modal-box.is-confirm footer .ad-btn:focus {
+  outline: none;
+}
+
+.admin .ad-modal-box.is-confirm footer .ad-btn:focus-visible {
+  outline: 2px solid var(--brand-black);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .admin .ad-modal-box.is-confirm .ad-modal-body {
+    padding: 18px 18px 22px;
+  }
 }
 
 .admin .ad-filters {

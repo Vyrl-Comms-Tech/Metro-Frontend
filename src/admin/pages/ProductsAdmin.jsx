@@ -13,8 +13,8 @@ import { useAsync } from "../../utils/useAsync";
 
 const PAGE_SIZE = 10;
 
-const NO_FILTERS = { mainCategory: "", subCategory: "", category: "", type: "", metal: "", gemstone: "", shape: "", pendantType: "" };
-// a subcategory is { title, options }; older data may still be a plain string
+const NO_FILTERS = { mainCategory: "", subCategory: "", category: "", type: "", metal: "", gemstone: "", shape: "", pendantType: "", active: "" };
+const listParams = (filters) => ({ ...filters, active: filters.active || "all" });
 const subTitle = (s) => (typeof s === "string" ? s : s.title);
 const subOptions = (s) => (typeof s === "string" ? [] : (s.options ?? []));
 const unique = (list) => [...new Set(list)];
@@ -41,8 +41,14 @@ export default function ProductsAdmin() {
   }, [search]);
 
   const { data, error, loading } = useAsync(
-    () => axiosClient.get('/products/getAll', { params: { q: query, ...filters, page, limit: PAGE_SIZE } }),
+    () => axiosClient.get('/products/getAll', { params: { q: query, ...listParams(filters), page, limit: PAGE_SIZE } }),
     [query, filters, page, reload],
+  );
+
+  // product / variation totals come from their own route, with the same search and filters as the list
+  const { data: stats } = useAsync(
+    () => axiosClient.get('/products/stats', { params: { q: query, ...filters } }),
+    [query, filters, reload],
   );
 
   // choosing a higher level clears the lower ones, and each list only offers what belongs to the choice above it
@@ -69,10 +75,10 @@ export default function ProductsAdmin() {
   const categoryOptions = unique((subChosen ? [subChosen] : subs).flatMap(subOptions));
 
   const items = data?.items ?? [];
-  const total = data?.total ?? 0;
+  const total = stats?.totalProducts ?? 0; // active products only; inactive ones are listed but not counted
   const pages = data?.pages ?? 1;
-  const totalVariants = data?.totalVariants ?? 0;
-  const breakdown = data?.variantBreakdown ?? []; // [{ variants: 4, products: 75 }]: 75 products have 4 variations
+  const totalVariants = stats?.totalVariants ?? 0;
+  const breakdown = stats?.variantBreakdown ?? []; // [{ variants: 4, products: 75 }]: 75 products have 4 variations
 
   // errors are thrown so the confirm dialog can show them and stay open
   const remove = async (p) => {
@@ -116,6 +122,7 @@ export default function ProductsAdmin() {
     { key: 'subCategory', label: 'Sub category' },
     { key: 'category', label: 'Category' },
     { key: 'price', label: 'From (AED)', render: (p) => (p.price != null ? p.price.toLocaleString() : '') },
+    { key: 'active', label: 'Status', render: (p) => (p.active === false ? 'Inactive' : 'Active') },
     { key: 'variants', label: 'Variants', render: (p) => p.variants?.length ?? 0 },
     { key: 'actions', label: '', cellClassName: 'ad-actions-cell', render: (p) => <TableActions name={p.name} onView={() => setViewing(p)} onEdit={() => setEditing(p)} onRemove={() => setConfirm({ message: `Remove "${p.name}"? This cannot be undone.`, run: () => remove(p) })} /> },
   ];
@@ -215,6 +222,11 @@ export default function ProductsAdmin() {
             {SHAPES.map((o) => (
               <option key={o}>{o}</option>
             ))}
+          </select>
+          <select className={filters.active ? "on" : ""} value={filters.active} onChange={setFilter("active")} aria-label="Status">
+            <option value="">Active and inactive</option>
+            <option value="true">Active only</option>
+            <option value="false">Inactive only</option>
           </select>
           {filtered && (
             <button type="button" className="ad-btn ghost" onClick={clearFilters}>

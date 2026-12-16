@@ -57,6 +57,7 @@ const toForm = (p = {}, defaultMain = "") => ({
   gender: p.gender ?? "",
   ringCovering: p.ringCovering ?? "",
   pendantType: p.pendantType ?? "",
+  active: p.active !== false, // products saved before the field existed are active
 });
 
 // empty optional fields are sent as null so they clear on update
@@ -137,6 +138,7 @@ export default function ProductModal({ product, onClose, onSaved }) {
       gender: isRing ? text(form.gender) : null,
       ringCovering: isRing ? text(form.ringCovering) : null,
       pendantType: isNecklace ? text(form.pendantType) : null,
+      active: form.active,
       description: saved[0]?.description ?? null, // the first variant's, for lists and search
       variants: saved, // price, metal, type and photos of the product itself come from the first variant
     };
@@ -149,6 +151,12 @@ export default function ProductModal({ product, onClose, onSaved }) {
   return (
     <Modal title={product?.id ? "Edit product" : "Add product"} onClose={onClose} onSave={save}>
       <div className="ad-grid-2">
+        <Field label="Status" hint="Inactive products are hidden on the website.">
+          <select value={form.active ? "active" : "inactive"} onChange={(e) => setForm((f) => ({ ...f, active: e.target.value === "active" }))}>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </Field>
         <Field label="Main category">
           <select
             value={form.mainCategory}

@@ -9,6 +9,7 @@ export default function Modal({
   saveLabel = "Save",
   savingLabel = "Saving…",
   danger = false,
+  className = "",
   children,
 }) {
   const [saving, setSaving] = useState(false);
@@ -68,7 +69,7 @@ export default function Modal({
       <div className="ad-modal-backdrop" onClick={() => !saving && onClose()} />
       <form
         ref={formRef}
-        className="ad-modal-box"
+        className={`ad-modal-box ${className}`.trim()}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
